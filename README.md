@@ -1,3 +1,6 @@
+> **⚠️ 已归档并入套件**：合并转发阅读（入站展开、卡片摘要与官方服务 `forward-reader`）已并入 [`astrbot_plugin_better_qq_chat` v0.5.0+](https://github.com/AcceleratorYue/astrbot_plugin_better_qq_chat/releases)。
+> 本仓库不再单独维护，保留历史版本供参考。
+
 # 合并转发阅读器 (astrbot_plugin_forward_reader)
 
 让 Bot 真正看懂群里的合并转发：自动展开转发记录、附带图片供主模型理解，并通过 AstrBot 4.30.4+ 官方插件服务为上下文感知、主动门控与长期记忆等插件提供统一的转发解析接口。
