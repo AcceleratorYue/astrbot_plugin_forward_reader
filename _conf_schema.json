@@ -1,0 +1,91 @@
+{
+  "enable_auto_inject": {
+    "type": "bool",
+    "description": "自动向主模型注入合并转发内容",
+    "default": true,
+    "hint": "开启后，当前消息直接包含合并转发或引用消息包含合并转发且进入模型请求时，自动将展开内容注入提示词。"
+  },
+  "enable_reply_expand": {
+    "type": "bool",
+    "description": "展开被引用的合并转发",
+    "default": true,
+    "hint": "开启后，用户引用一条合并转发再发问（如“帮我看看这段讲了啥”）时也会解析并注入。"
+  },
+  "include_images_on_reply": {
+    "type": "bool",
+    "description": "主模型阅读时附带转发内图片",
+    "default": true,
+    "hint": "开启后，主模型处理合并转发时会附带其中的图片供看图理解；关闭则只用 [图片] 文字占位（零视觉图片开销）。需当前聊天模型支持图片输入。"
+  },
+  "max_images_per_forward": {
+    "type": "int",
+    "description": "每条合并转发最多附带图片数",
+    "default": 3,
+    "hint": "仅在开启附带图片时生效，图片压缩至最长边 1024 后以内嵌 base64 传入。"
+  },
+  "max_nodes_render": {
+    "type": "int",
+    "description": "单次注入最多展示的节点条数",
+    "default": 40,
+    "hint": "超出部分显示“其余 N 条省略”，模型也可通过 view_forward_record 工具按页继续读取后续内容。"
+  },
+  "max_prompt_chars": {
+    "type": "int",
+    "description": "单次注入的合并转发文本最大字符数",
+    "default": 1600,
+    "hint": "限制单次注入长度以防上下文膨胀，超出部分自动截断提示。"
+  },
+  "scene_brief_chars": {
+    "type": "int",
+    "description": "短摘要默认最大字符数（供插件联动服务）",
+    "default": 200,
+    "hint": "供场景上下文、门控判别、长期记忆等插件调用的简短摘要长度上限。"
+  },
+  "max_forward_depth": {
+    "type": "int",
+    "description": "嵌套转发最大展示层数",
+    "default": 4,
+    "hint": "NapCat 会将内层嵌套转发内联展开，此处限制文本渲染的最大嵌套层级。"
+  },
+  "max_get_forward_calls": {
+    "type": "int",
+    "description": "单次解析允许的最大 get_forward_msg 网络请求数",
+    "default": 6,
+    "hint": "防止异常转发 ID 链导致过量拉取；正常合并转发（含嵌套内联）只需 1 次调用。"
+  },
+  "enable_warmup_cache": {
+    "type": "bool",
+    "description": "后台预热缓存（提前拉取新出现的合并转发）",
+    "default": true,
+    "hint": "收到含合并转发的消息时在后台异步拉取并缓存，使后续场景感知、主动门控读取时毫秒级命中缓存；纯本地 NapCat 查询，不调用模型。"
+  },
+  "cache_size": {
+    "type": "int",
+    "description": "解析结果内存缓存条数上限",
+    "default": 300
+  },
+  "cache_ttl_seconds": {
+    "type": "int",
+    "description": "缓存有效期（秒）",
+    "default": 7200,
+    "hint": "同一 forward_id 在有效期内重复读取直接命中内存，不重复调用 get_forward_msg。"
+  },
+  "fetch_timeout_seconds": {
+    "type": "float",
+    "description": "单次 NapCat 接口拉取超时（秒）",
+    "default": 4.0,
+    "hint": "超时或转发已过期时安静降级为“暂不可读取”，绝不阻塞回复。"
+  },
+  "enable_manual_command": {
+    "type": "bool",
+    "description": "启用「查看转发」手动指令",
+    "default": true,
+    "hint": "引用一条合并转发发送「/查看转发」可直接输出完整文字内容（不调用任何模型），或「/查看转发 <起始序号> <条数>」分段查看。"
+  },
+  "enable_llm_tool": {
+    "type": "bool",
+    "description": "启用 view_forward_record 模型翻页查看工具",
+    "default": true,
+    "hint": "开启后，当模型觉得转发记录被截断需要继续看后半部分时，可主动调用工具按页读取更多内容（仅在模型主动调用时消耗一次工具推理）。"
+  }
+}

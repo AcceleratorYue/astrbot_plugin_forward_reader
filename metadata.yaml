@@ -1,0 +1,10 @@
+name: astrbot_plugin_forward_reader
+display_name: 合并转发阅读器
+short_desc: 自动展开群合并转发内容供模型阅读，支持图片附带、分页查看与官方插件服务联动
+desc: 通过 NapCat get_forward_msg 本地接口解析群聊合并转发（含嵌套转发、图片、表情、分享卡片），自动注入主模型请求、提供分级摘要渲染，并基于 AstrBot 4.30.4+ 官方插件服务机制为门控、场景感知与记忆插件提供标准阅读接口。
+version: 1.0.0
+author: AcceleratorYue
+repo: https://github.com/AcceleratorYue/astrbot_plugin_forward_reader
+astrbot_version: ">=4.30.4,<5"
+support_platforms:
+  - aiocqhttp
